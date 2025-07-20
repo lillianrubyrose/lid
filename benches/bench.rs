@@ -1,45 +1,13 @@
-use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use criterion::{criterion_group, criterion_main, Criterion};
 use lid::LID;
+use std::hint::black_box;
 
 fn benchmark(c: &mut Criterion) {
     {
-        let mut lid = LID::<12, 8>::new();
-        c.bench_function(
-            "LID w/ 12 prefix, 8 sequence, min incr=100, max incr=1000",
-            |b| {
-                b.iter(|| black_box(lid.generate()));
-            },
-        );
-    }
-
-    {
-        let mut lid = LID::<16, 12>::new();
-        c.bench_function(
-            "LID w/ 16 prefix, 12 sequence, min incr=100, max incr=1000",
-            |b| {
-                b.iter(|| black_box(lid.generate()));
-            },
-        );
-    }
-
-    {
-        let mut lid = LID::<12, 8, 50_000, 5_000_000>::new();
-        c.bench_function(
-            "LID w/ 12 prefix, 8 sequence, min incr=50_000, max incr=5_000_000",
-            |b| {
-                b.iter(|| black_box(lid.generate()));
-            },
-        );
-    }
-
-    {
-        let mut lid = LID::<16, 12, 50_000, 5_000_000>::new();
-        c.bench_function(
-            "LID w/ 16 prefix, 12 sequence, min incr=50_000, max incr=5_000_000",
-            |b| {
-                b.iter(|| black_box(lid.generate()));
-            },
-        );
+        let lid = LID::new(1, 1);
+        c.bench_function("LID", |b| {
+            b.iter(|| black_box(lid.generate_u128()));
+        });
     }
 
     c.bench_function("colorid w/ 20 bytes", |b| {
