@@ -3,33 +3,33 @@ use lid::LID;
 use std::hint::black_box;
 
 fn benchmark(c: &mut Criterion) {
-    {
-        let lid = LID::new(1, 1);
-        c.bench_function("LID", |b| {
-            b.iter(|| black_box(lid.generate_u128()));
-        });
-    }
+	{
+		let lid = LID::new(1, 1);
+		c.bench_function("LID", |b| {
+			b.iter(|| black_box(lid.generate_u128()));
+		});
+	}
 
-    c.bench_function("colorid w/ 20 bytes", |b| {
-        b.iter(|| black_box(colorid::colorid(20)));
-    });
+	c.bench_function("colorid w/ 20 bytes", |b| {
+		b.iter(|| black_box(colorid::colorid(20)));
+	});
 
-    c.bench_function("colorid w/ 28 bytes", |b| {
-        b.iter(|| black_box(colorid::colorid(28)));
-    });
+	c.bench_function("colorid w/ 28 bytes", |b| {
+		b.iter(|| black_box(colorid::colorid(28)));
+	});
 
-    c.bench_function("nanoid::nanoid!()", |b| {
-        b.iter(|| black_box(nanoid::nanoid!()));
-    });
+	c.bench_function("nanoid::nanoid!()", |b| {
+		b.iter(|| black_box(nanoid::nanoid!()));
+	});
 
-    c.bench_function("nanoid::nanoid!(28)", |b| {
-        b.iter(|| black_box(nanoid::nanoid!(28)));
-    });
+	c.bench_function("nanoid::nanoid!(28)", |b| {
+		b.iter(|| black_box(nanoid::nanoid!(28)));
+	});
 
-    c.bench_function("snowflaked (i64)", |b| {
-        let mut gen = snowflaked::Generator::new(6969);
-        b.iter(|| black_box(gen.generate::<i64>()));
-    });
+	c.bench_function("snowflaked (i64)", |b| {
+		let mut gen = snowflaked::Generator::new(6969);
+		b.iter(|| black_box(gen.generate::<i64>()));
+	});
 }
 
 criterion_group!(benches, benchmark);
