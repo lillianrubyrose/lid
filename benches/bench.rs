@@ -1,3 +1,6 @@
+// black_box is newer than the library has to be.
+#![allow(clippy::incompatible_msrv)]
+
 use criterion::{criterion_group, criterion_main, Criterion};
 use lid::LID;
 use std::hint::black_box;
@@ -7,6 +10,12 @@ fn benchmark(c: &mut Criterion) {
 		let lid = LID::new(1, 1);
 		c.bench_function("LID", |b| {
 			b.iter(|| black_box(lid.generate_u128()));
+		});
+		c.bench_function("LID as base32", |b| {
+			b.iter(|| black_box(lid.generate_base32()));
+		});
+		c.bench_function("LID as hex", |b| {
+			b.iter(|| black_box(lid.generate_hex()));
 		});
 	}
 
@@ -27,7 +36,7 @@ fn benchmark(c: &mut Criterion) {
 	});
 
 	c.bench_function("snowflaked (i64)", |b| {
-		let mut gen = snowflaked::Generator::new(6969);
+		let mut gen = snowflaked::Generator::new(69);
 		b.iter(|| black_box(gen.generate::<i64>()));
 	});
 }
