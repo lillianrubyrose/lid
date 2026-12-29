@@ -7,7 +7,7 @@ description = "Extremely fast, unique IDs that sort by time."
 license = "MIT OR Apache-2.0"
 documentation = "https://docs.rs/lid"
 repository = "https://github.com/lillianrubyrose/lid"
-categories = ["id"]
+categories = ["data-structures"]
 keywords = ["id", "snowflake", "uuid", "unique", "sortable"]
 
 [dependencies]
