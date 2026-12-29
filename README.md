@@ -55,3 +55,9 @@ random UUID. The ones of 0.3 weren't that either: each was the one before it plu
 | nanoid::nanoid!() | 495 ns |
 | nanoid::nanoid!(28) | 504 ns |
 | snowflaked (i64) | 240 ns |
+
+## Where it lives
+
+The main repository is [vcs.peoni.es/puppy/lid](https://vcs.peoni.es/puppy/lid), and
+[github.com/lillianrubyrose/lid](https://github.com/lillianrubyrose/lid) is a mirror of it. Found a bug, or want something?
+[Open an issue on GitHub](https://github.com/lillianrubyrose/lid/issues).
